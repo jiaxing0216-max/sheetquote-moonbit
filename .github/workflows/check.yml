@@ -1,0 +1,25 @@
+name: MoonBit checks
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit official toolchain
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o /tmp/moonbit-install.sh
+          bash /tmp/moonbit-install.sh
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon version
+      - run: moon check --target js
+      - run: moon test --target js
+      - run: moon build --target js --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sheetquote-js
+          path: _build/js/release/build/**/*.js

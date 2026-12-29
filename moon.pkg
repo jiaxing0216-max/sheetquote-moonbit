@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/core/json",
+}
+
+options(
+  link: {
+    "js": {
+      "exports": ["quote_one_json", "quote_batch_json"],
+      "format": "esm"
+    },
+  },
+)
