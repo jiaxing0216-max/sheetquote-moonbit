@@ -1,0 +1,14 @@
+{
+  "name": "jiaxing0216-max/sheetquote",
+  "version": "0.1.0",
+  "deps": {},
+  "readme": "README.md",
+  "repository": "https://github.com/jiaxing0216-max/sheetquote-moonbit",
+  "license": "MIT",
+  "keywords": [
+    "sheet-metal",
+    "cost-estimation",
+    "manufacturing"
+  ],
+  "description": "Transparent offline sheet metal job cost estimation"
+}
